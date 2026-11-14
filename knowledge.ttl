@@ -1,0 +1,562 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://data.me.com/semantic/ontology/taxo/Abstracting_Database> a owl:Class ;
+    rdfs:label "Abstracting Database"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/focusesOn> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Subject> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/generates> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Abstract> ],
+        <https://data.me.com/semantic/ontology/taxo/Database> .
+
+<https://data.me.com/semantic/ontology/taxo/Abstracting_Service> a owl:Class ;
+    rdfs:label "abstracting service"@en ;
+    rdfs:comment "a service that provides abstracts of publications, often on a subject or group of related subjects"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Authority_File> a owl:Class ;
+    rdfs:label "Authority File"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/controls> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Variant_Information> ],
+        <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Cataloging_System> a owl:Class ;
+    rdfs:label "Cataloging System"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Classification_System> .
+
+<https://data.me.com/semantic/ontology/taxo/Categorization_Scheme> a owl:Class ;
+    rdfs:label "Categorization Scheme"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Classification_System> .
+
+<https://data.me.com/semantic/ontology/taxo/Citation_Index> a owl:Class ;
+    rdfs:label "Citation Index"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/tracksRelationshipsBetween> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Publication> ],
+        <https://data.me.com/semantic/ontology/taxo/Bibliographic_Index> .
+
+<https://data.me.com/semantic/ontology/taxo/Classification_Scheme> a owl:Class ;
+    rdfs:label "Classification Scheme"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Classification_System> .
+
+<https://data.me.com/semantic/ontology/taxo/Cross_Reference_System> a owl:Class ;
+    rdfs:label "Cross-Reference System"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/uses> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Preferred_Label> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Dictionary> a owl:Class ;
+    rdfs:label "Dictionary"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Definition_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Gazetteer> a owl:Class ;
+    rdfs:label "Gazetteer"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Definition_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Glossary> a owl:Class ;
+    rdfs:label "Glossary"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Definition_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Indexer> a owl:Class ;
+    rdfs:label "Indexer"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/analyzes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Subject> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/assigns> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Index_Term> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/performs> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Subject_Indexing> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Indexing_Service> a owl:Class ;
+    rdfs:label "indexing service"@en ;
+    rdfs:comment "a service that assigns descriptors and other kinds of access points to documents."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/assigns> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Index_Term> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/generates> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Bibliographic_Index> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/analyzes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Document> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/develops> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Library_Management> a owl:Class ;
+    rdfs:label "library management"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Metabibliography> a owl:Class ;
+    rdfs:label "Metabibliography"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/contains> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Bibliography> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata_Engine> a owl:Class ;
+    rdfs:label "Metadata Engine"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/operatesWithin> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Domain_Knowledge> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/analyzes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Metadata> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata_Registry> a owl:Class ;
+    rdfs:label "Metadata Registry"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/stores> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Metadata_Definition> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata_Repository> a owl:Class ;
+    rdfs:label "Metadata Repository"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/stores> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Metadata> ],
+        <https://data.me.com/semantic/ontology/taxo/Database> .
+
+<https://data.me.com/semantic/ontology/taxo/Mind_Map> a owl:Class ;
+    rdfs:label "Mind Map"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Semantic_Model> .
+
+<https://data.me.com/semantic/ontology/taxo/Ontology> a owl:Class ;
+    rdfs:label "Ontology"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Semantic_Model> .
+
+<https://data.me.com/semantic/ontology/taxo/Semantic_Network> a owl:Class ;
+    rdfs:label "Semantic Network"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Semantic_Model> .
+
+<https://data.me.com/semantic/ontology/taxo/Synonym_Ring> a owl:Class ;
+    rdfs:label "Synonym Ring"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/contains> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Synset> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/supports> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Search_Engine> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/notHas> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Preferred_Label> ],
+        <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Term_List> a owl:Class ;
+    rdfs:label "Term List"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/notHas> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Alternative_Label> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/notHas> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Hierarchy> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/provides> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Metadata_Property> ],
+        <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/Thesaurus> a owl:Class ;
+    rdfs:label "Thesaurus"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/W3_C> a owl:Class ;
+    rdfs:label "W3C"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/developed> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Skos> ] .
+
+<https://data.me.com/semantic/ontology/taxo/connects> a owl:ObjectProperty ;
+    rdfs:label "connects"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Reference> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Object> .
+
+<https://data.me.com/semantic/ontology/taxo/consistsOf> a owl:ObjectProperty ;
+    rdfs:label "consists of"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Knowledge> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Fact> .
+
+<https://data.me.com/semantic/ontology/taxo/describes> a owl:ObjectProperty ;
+    rdfs:label "describes"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Metadata> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Data> .
+
+<https://data.me.com/semantic/ontology/taxo/drivesDemandFor> a owl:ObjectProperty ;
+    rdfs:label "drives demand for"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Search_Algorithm> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Taxonomy> .
+
+<https://data.me.com/semantic/ontology/taxo/lacks> a owl:ObjectProperty ;
+    rdfs:label "lacks"@en .
+
+<https://data.me.com/semantic/ontology/taxo/processes> a owl:ObjectProperty ;
+    rdfs:label "processes"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Search_Algorithm> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Data> .
+
+<https://data.me.com/semantic/ontology/taxo/requires> a owl:ObjectProperty ;
+    rdfs:label "requires"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Search_Algorithm> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Taxonomy> .
+
+<https://data.me.com/semantic/ontology/taxo/resolves> a owl:ObjectProperty ;
+    rdfs:label "resolves"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Search_Algorithm> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/User_Query> .
+
+<https://data.me.com/semantic/ontology/taxo/targets> a owl:ObjectProperty ;
+    rdfs:label "targets"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Search_Algorithm> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Content> .
+
+<https://data.me.com/semantic/ontology/taxo/taxo> a owl:Ontology ;
+    rdfs:label "taxo"@en ;
+    owl:versionInfo "0.1.0" .
+
+<https://data.me.com/semantic/ontology/taxo/Abstract> a owl:Class ;
+    rdfs:label "Abstract"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/enables> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Relevance_Assessment> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/summarizes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Document> ],
+        <https://data.me.com/semantic/ontology/taxo/Summary> .
+
+<https://data.me.com/semantic/ontology/taxo/Ambiguity> a owl:Class ;
+    rdfs:label "Ambiguity"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Citation> a owl:Class ;
+    rdfs:label "Citation"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/pointsTo> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Publication> ],
+        <https://data.me.com/semantic/ontology/taxo/Reference> .
+
+<https://data.me.com/semantic/ontology/taxo/Concept> a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/has> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Alternative_Label> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/has> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Preferred_Label> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Consistency> a owl:Class ;
+    rdfs:label "Consistency"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Data_Categorization> a owl:Class ;
+    rdfs:label "Data Categorization"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Domain_Knowledge> a owl:Class ;
+    rdfs:label "Domain Knowledge"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Knowledge> .
+
+<https://data.me.com/semantic/ontology/taxo/Entity_Relationship> a owl:Class ;
+    rdfs:label "Entity Relationship"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Fact> a owl:Class ;
+    rdfs:label "Fact"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Findability> a owl:Class ;
+    rdfs:label "Findability"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Indexed_Document> a owl:Class ;
+    rdfs:label "Indexed Document"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/improves> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Findability> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Knowledge_Management> a owl:Class ;
+    rdfs:label "Knowledge Management"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Knowledge_Organization_System> a owl:Class ;
+    rdfs:label "Knowledge Organization System"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/organizes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Information> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/supports> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Knowledge_Management> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata_Definition> a owl:Class ;
+    rdfs:label "Metadata Definition"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata_Property> a owl:Class ;
+    rdfs:label "Metadata Property"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Object> a owl:Class ;
+    rdfs:label "Object"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Preferred_Term> a owl:Class ;
+    rdfs:label "Preferred Term"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Relevance_Assessment> a owl:Class ;
+    rdfs:label "Relevance Assessment"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Search_Engine> a owl:Class ;
+    rdfs:label "Search Engine"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Search_Ranking> a owl:Class ;
+    rdfs:label "Search Ranking"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Search_Relevance> a owl:Class ;
+    rdfs:label "Search Relevance"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Skos> a owl:Class ;
+    rdfs:label "SKOS"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/represents> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Subject_Indexing> a owl:Class ;
+    rdfs:label "Subject Indexing"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/analyzes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Document> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/generates> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Indexed_Document> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/uses> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Summary> a owl:Class ;
+    rdfs:label "Summary"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Synset> a owl:Class ;
+    rdfs:label "Synset"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Terminology> a owl:Class ;
+    rdfs:label "Terminology"@en .
+
+<https://data.me.com/semantic/ontology/taxo/User> a owl:Class ;
+    rdfs:label "User"@en .
+
+<https://data.me.com/semantic/ontology/taxo/User_Query> a owl:Class ;
+    rdfs:label "User Query"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Variant_Information> a owl:Class ;
+    rdfs:label "Variant Information"@en .
+
+<https://data.me.com/semantic/ontology/taxo/classifies> a owl:ObjectProperty ;
+    rdfs:label "classifies"@en ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Document> .
+
+<https://data.me.com/semantic/ontology/taxo/controls> a owl:ObjectProperty ;
+    rdfs:label "controls"@en .
+
+<https://data.me.com/semantic/ontology/taxo/defines> a owl:ObjectProperty ;
+    rdfs:label "defines"@en .
+
+<https://data.me.com/semantic/ontology/taxo/developed> a owl:ObjectProperty ;
+    rdfs:label "developed"@en .
+
+<https://data.me.com/semantic/ontology/taxo/develops> a owl:ObjectProperty ;
+    rdfs:label "develops"@en .
+
+<https://data.me.com/semantic/ontology/taxo/ensures> a owl:ObjectProperty ;
+    rdfs:label "ensures"@en .
+
+<https://data.me.com/semantic/ontology/taxo/expresses> a owl:ObjectProperty ;
+    rdfs:label "expresses"@en .
+
+<https://data.me.com/semantic/ontology/taxo/focusesOn> a owl:ObjectProperty ;
+    rdfs:label "focuses on"@en .
+
+<https://data.me.com/semantic/ontology/taxo/guides> a owl:ObjectProperty ;
+    rdfs:label "guides"@en .
+
+<https://data.me.com/semantic/ontology/taxo/improves> a owl:ObjectProperty ;
+    rdfs:label "improves"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Context> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Search_Relevance> .
+
+<https://data.me.com/semantic/ontology/taxo/operatesWithin> a owl:ObjectProperty ;
+    rdfs:label "operates within"@en .
+
+<https://data.me.com/semantic/ontology/taxo/performs> a owl:ObjectProperty ;
+    rdfs:label "performs"@en .
+
+<https://data.me.com/semantic/ontology/taxo/pointsTo> a owl:ObjectProperty ;
+    rdfs:label "points to"@en .
+
+<https://data.me.com/semantic/ontology/taxo/prevents> a owl:ObjectProperty ;
+    rdfs:label "prevents"@en .
+
+<https://data.me.com/semantic/ontology/taxo/provides> a owl:ObjectProperty ;
+    rdfs:label "provides"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Taxonomy> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Context> .
+
+<https://data.me.com/semantic/ontology/taxo/represents> a owl:ObjectProperty ;
+    rdfs:label "represents"@en .
+
+<https://data.me.com/semantic/ontology/taxo/summarizes> a owl:ObjectProperty ;
+    rdfs:label "summarizes"@en .
+
+<https://data.me.com/semantic/ontology/taxo/tracksRelationshipsBetween> a owl:ObjectProperty ;
+    rdfs:label "tracks relationships between"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Alternative_Label> a owl:Class ;
+    rdfs:label "Alternative Label"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Bibliographic_Index> a owl:Class ;
+    rdfs:label "Bibliographic Index"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Bibliography> .
+
+<https://data.me.com/semantic/ontology/taxo/Bibliography> a owl:Class ;
+    rdfs:label "Bibliography"@en ;
+    rdfs:comment "is a list of books, texts, or full citations for further study or of works consulted by an author"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/contains> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Citation> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Content> a owl:Class ;
+    rdfs:label "Content"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Context> a owl:Class ;
+    rdfs:label "Context"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Data> a owl:Class ;
+    rdfs:label "Data"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Database> a owl:Class ;
+    rdfs:label "Database"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Hierarchy> a owl:Class ;
+    rdfs:label "Hierarchy"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/enables> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Search_Ranking> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Index_Term> a owl:Class ;
+    rdfs:label "Index Term"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Information> a owl:Class ;
+    rdfs:label "Information"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Information_Retrieval> a owl:Class ;
+    rdfs:label "Information Retrieval"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Publication> a owl:Class ;
+    rdfs:label "Publication"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Reference> a owl:Class ;
+    rdfs:label "Reference"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Structured_Label> a owl:Class ;
+    rdfs:label "Structured Label"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Subject> a owl:Class ;
+    rdfs:label "Subject"@en .
+
+<https://data.me.com/semantic/ontology/taxo/assigns> a owl:ObjectProperty ;
+    rdfs:label "assigns"@en .
+
+<https://data.me.com/semantic/ontology/taxo/has> a owl:ObjectProperty ;
+    rdfs:label "has"@en .
+
+<https://data.me.com/semantic/ontology/taxo/organizes> a owl:ObjectProperty ;
+    rdfs:label "organizes"@en .
+
+<https://data.me.com/semantic/ontology/taxo/stores> a owl:ObjectProperty ;
+    rdfs:label "stores"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Classification_System> a owl:Class ;
+    rdfs:label "Classification System"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Definition_Vocabulary> a owl:Class ;
+    rdfs:label "Definition Vocabulary"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/defines> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Terminology> ] .
+
+<https://data.me.com/semantic/ontology/taxo/Knowledge> a owl:Class ;
+    rdfs:label "Knowledge"@en ;
+    rdfs:subClassOf <https://data.me.com/semantic/ontology/taxo/Information> .
+
+<https://data.me.com/semantic/ontology/taxo/Metadata> a owl:Class ;
+    rdfs:label "Metadata"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Preferred_Label> a owl:Class ;
+    rdfs:label "Preferred Label"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Semantic_Model> a owl:Class ;
+    rdfs:label "Semantic Model"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/expresses> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Entity_Relationship> ] .
+
+<https://data.me.com/semantic/ontology/taxo/enables> a owl:ObjectProperty ;
+    rdfs:label "enables"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Structured_Label> ;
+    rdfs:range <https://data.me.com/semantic/ontology/taxo/Data_Categorization> .
+
+<https://data.me.com/semantic/ontology/taxo/generates> a owl:ObjectProperty ;
+    rdfs:label "generates"@en .
+
+<https://data.me.com/semantic/ontology/taxo/notHas> a owl:ObjectProperty ;
+    rdfs:label "notHas"@en .
+
+<https://data.me.com/semantic/ontology/taxo/supports> a owl:ObjectProperty ;
+    rdfs:label "supports"@en .
+
+<https://data.me.com/semantic/ontology/taxo/uses> a owl:ObjectProperty ;
+    rdfs:label "uses"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Document> a owl:Class ;
+    rdfs:label "Document"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Taxonomy> a owl:Class ;
+    rdfs:label "Taxonomy" ;
+    rdfs:comment "Def goes  here"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/supports> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Information_Retrieval> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/classifies> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Content> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/uses> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> ],
+        <https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> .
+
+<https://data.me.com/semantic/ontology/taxo/analyzes> a owl:ObjectProperty ;
+    rdfs:label "analyzes"@en .
+
+<https://data.me.com/semantic/ontology/taxo/Search_Algorithm> a owl:Class ;
+    rdfs:label "Search Algorithm"@en .
+
+<https://data.me.com/semantic/ontology/taxo/contains> a owl:ObjectProperty ;
+    rdfs:label "contains"@en ;
+    rdfs:domain <https://data.me.com/semantic/ontology/taxo/Taxonomy> ;
+    rdfs:range [ a owl:Class ;
+            owl:unionOf ( <https://data.me.com/semantic/ontology/taxo/Structured_Label> <https://data.me.com/semantic/ontology/taxo/Hierarchy> ) ] .
+
+<https://data.me.com/semantic/ontology/taxo/Controlled_Vocabulary> a owl:Class ;
+    rdfs:label "Controlled Vocabulary"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/prevents> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Ambiguity> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/guides> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/User> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/enables> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Information_Retrieval> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/organizes> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Knowledge> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/contains> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Preferred_Term> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/ensures> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Consistency> ],
+        [ a owl:Restriction ;
+            owl:onProperty <https://data.me.com/semantic/ontology/taxo/contains> ;
+            owl:someValuesFrom <https://data.me.com/semantic/ontology/taxo/Concept> ],
+        <https://data.me.com/semantic/ontology/taxo/Knowledge_Organization_System> .
+
